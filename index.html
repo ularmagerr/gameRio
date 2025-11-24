@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bola Jatuh (3-4 bola)</title>
+  <title>Bola Jatuh (Pop-up)</title>
   <style>
     body {
       margin: 0;
@@ -61,6 +61,12 @@
     }
     #yesBtn { background: #22c55e; color: #fff; left: 40px; }
     #noBtn { background: #ef4444; color: #fff; right: 40px; }
+    /* Pop-up hasil pilihan Ya */
+    .result {
+      margin-top: 15px;
+      color: #facc15;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -75,12 +81,13 @@
   <!-- Modal pop-up -->
   <div id="modal" class="modal">
     <div class="card">
-      <h2>Game Over</h2>
+      <h2>Aku cuma mau bilang</h2>
       <p>Mau jadi pacar aku?</p>
       <div class="buttons">
         <button id="yesBtn">Ya</button>
         <button id="noBtn">Tidak</button>
       </div>
+      <div id="resultMsg" class="result"></div>
     </div>
   </div>
 
@@ -93,6 +100,7 @@
     const modal = document.getElementById('modal');
     const yesBtn = document.getElementById('yesBtn');
     const noBtn = document.getElementById('noBtn');
+    const resultMsg = document.getElementById('resultMsg');
 
     const W = canvas.width, H = canvas.height;
     const basket = { w: 80, h: 12, x: W/2-40, y: H-40, speed: 6 };
@@ -133,7 +141,6 @@
         }
       });
 
-      // spawn bola baru hanya jika kurang dari 3
       if (balls.length < 3 && Math.random() < 0.05) spawnBall();
     }
 
@@ -172,16 +179,20 @@
     function gameOver() {
       running = false;
       modal.classList.add('show');
+      resultMsg.textContent = ""; // reset pesan
     }
 
     yesBtn.addEventListener('click', ()=>{
-      alert("Yeay! Kamu pilih 'Ya' ❤️");
-      modal.classList.remove('show');
-      score = 0;
-      scoreEl.textContent = score;
-      balls = [];
-      running = true;
-      loop();
+      resultMsg.textContent = "Yeay! Kamu pilih 'Ya' ❤️";
+      // restart game setelah beberapa detik
+      setTimeout(()=>{
+        modal.classList.remove('show');
+        score = 0;
+        scoreEl.textContent = score;
+        balls = [];
+        running = true;
+        loop();
+      }, 2000);
     });
 
     function moveNoBtn(){
